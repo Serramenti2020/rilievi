@@ -432,7 +432,7 @@ function importaCantiere(x,rev){
   if(g.length&&!rev)return {gia:infoGia(g)};
   if(g.length){const base=g.reduce((a,k)=>revDi(k)>revDi(a)?k:a),mx=Math.max(...g.map(revDi));daId=base.id;c=JSON.parse(JSON.stringify(base));let nid='c'+Date.now();while(S.commesse.some(k=>k.id===nid))nid+='x';c.id=nid;c.rev=mx+1;c.firma='';S.commesse.push(c)}
   else{c=nuovaCommessa(x.cliente||'');c.pos=[];c.rev=Number(x.revRilievo)||1;S.commesse.push(c)}
-  c.rif=x.numero||c.rif;c.luogo=x.luogo||c.luogo;c.contratto=x.contratto||c.contratto||'';c.piantine=x.piantine||c.piantine||[];
+  c.rif=x.numero||c.rif;if(x.tipoRif==='P')c.tipoRif='P';c.luogo=x.luogo||c.luogo;c.contratto=x.contratto||c.contratto||'';c.piantine=x.piantine||c.piantine||[];
   ['data','colore','tipologia','consegna'].forEach(k=>{if(x[k]&&!c[k])c[k]=x[k]});
   if(x.trasp)c.trasp=Object.assign(nuovaTrasp(),c.trasp||{},x.trasp);
   let nuove=0,agg=0;
